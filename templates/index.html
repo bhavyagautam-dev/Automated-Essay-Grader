@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EssayGrade - GenAI Essay Grader</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<nav>
+    <h2>Essay<span>Grade</span></h2>
+    <p>GenAI Powered Essay Evaluation</p>
+</nav>
+
+<main>
+
+    <section class="hero">
+        <span class="tag">GENERATIVE AI</span>
+        <h1>Automated Essay Grader</h1>
+        <p>Get intelligent feedback and improve your writing.</p>
+    </section>
+
+    <section class="grader">
+        <h2>Submit Your Essay</h2>
+
+        <label>Essay Topic (Optional)</label>
+        <input id="topic" type="text"
+            placeholder="Example: Importance of Education">
+
+        <label>Your Essay</label>
+        <textarea id="essay"
+            placeholder="Write or paste your essay here..."></textarea>
+
+        <div class="info">
+            <span id="wordCount">Words: 0</span>
+            <button id="checkBtn" onclick="checkEssay()">
+                Evaluate with GenAI
+            </button>
+        </div>
+    </section>
+
+    <section id="result" class="result hidden">
+
+        <div class="result-heading">
+            <h2>Evaluation Result</h2>
+            <span id="mode" class="tag">GenAI</span>
+        </div>
+
+        <div class="score">
+            <h1 id="score">0/100</h1>
+            <p>Overall Score</p>
+        </div>
+
+        <h3>Evaluation Breakdown</h3>
+
+        <div class="stats">
+            <div><h3 id="content">0/30</h3><p>Content</p></div>
+            <div><h3 id="relevance">0/20</h3><p>Relevance</p></div>
+            <div><h3 id="organization">0/20</h3><p>Organization</p></div>
+            <div><h3 id="grammar">0/15</h3><p>Grammar</p></div>
+            <div><h3 id="vocabulary">0/15</h3><p>Vocabulary</p></div>
+        </div>
+
+        <div class="stats">
+            <div><h3 id="words">0</h3><p>Words</p></div>
+            <div><h3 id="sentences">0</h3><p>Sentences</p></div>
+        </div>
+
+        <div class="feedback-box">
+            <h3>AI Summary</h3>
+            <p id="summary"></p>
+        </div>
+
+        <div class="feedback-box">
+            <h3>Strengths</h3>
+            <ul id="strengths"></ul>
+        </div>
+
+        <div class="feedback-box">
+            <h3>Areas of Improvement</h3>
+            <ul id="improvements"></ul>
+        </div>
+
+        <p id="warning" class="warning"></p>
+
+    </section>
+
+    <section class="history">
+        <div class="history-heading">
+            <h2>Evaluation History</h2>
+            <button onclick="loadHistory()">Refresh</button>
+        </div>
+        <div id="historyList">
+            No history available.
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    Automated Essay Grader | GenAI College Project
+</footer>
+
+<script src="/static/js/script.js"></script>
+
+</body>
+</html>
